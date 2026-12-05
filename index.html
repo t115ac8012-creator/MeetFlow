@@ -956,12 +956,56 @@ async function startNfcReader(){
     activeNfcReader=new NDEFReader();
     await activeNfcReader.scan();
     status.textContent='NFC 已啟動，請將手機靠近 NFC 標籤或名片。';
-    activeNfcReader.onreading=event=>{
-      const records=[...event.message.records].map(record=>{
-        try{if(record.recordType==='text')return new TextDecoder(record.encoding||'utf-8').decode(record.data);if(record.recordType==='url'||record.recordType==='absolute-url')return new TextDecoder().decode(record.data);if(record.recordType==='mime'&&/vcard/i.test(record.mediaType||''))return new TextDecoder().decode(record.data);return record.recordType}
-        catch(e){return record.recordType||'NFC 資料'}
+    activeNfcReader.onreading = async event => {
+      const records = [...event.message.records].map(record => {
+        try {
+          if (record.recordType === 'text') return new TextDecoder(record.encoding || 'utf-8').decode(record.data);
+          if (record.recordType === 'url' || record.recordType === 'absolute-url') return new TextDecoder().decode(record.data);
+          if (record.recordType === 'mime' && /vcard|json/i.test(record.mediaType || '')) return new TextDecoder().decode(record.data);
+          return record.recordType;
+        } catch (e) {
+          return record.recordType || 'NFC 資料';
+        }
       }).filter(Boolean);
-      const hit=records.find(r=>/^BEGIN:VCARD/i.test(r)||/[?&](c|card)=/.test(r));if(hit){status.textContent='已讀取名片，請確認資料。';if(/^BEGIN:VCARD/i.test(hit))importQrContact(hit,'NFC');else handleCardUrl(hit);return}status.textContent='已感應到 NFC 標籤。'+(records.length?' 讀取類型：'+records.join('、'):'');
+
+      // 1. 檢查是否為 vCard、帶有 ?c= / ?card= 的網址、直接的 .json 網址，或純 JSON 字串
+      const hit = records.find(r =>
+        /^BEGIN:VCARD/i.test(r) ||
+        /[?&](c|card)=/.test(r) ||
+        /^https?:\/\/.+\.json(\?.*)?$/i.test(r.trim()) ||
+        /^\s*\{[\s\S]*\}\s*$/.test(r)
+      );
+
+      if (hit) {
+        const trimmed = hit.trim();
+        // 如果是直接指向 .json 的網址（例如你的 wu-yizhen.json）
+        if (/^https?:\/\/.+\.json(\?.*)?$/i.test(trimmed)) {
+          status.textContent = '已感應到名片網址，正在讀取資料…';
+          try {
+            const res = await fetch(trimmed, { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const rawJson = await res.text();
+            importQrContact(rawJson, 'NFC');
+          } catch (err) {
+            status.textContent = '讀取遠端名片 JSON 失敗：' + err.message;
+          }
+          return;
+        }
+
+        // 如果是帶有 ?c= 或 ?card= 的網址
+        if (/[?&](c|card)=/.test(trimmed)) {
+          status.textContent = '已讀取名片，請確認資料。';
+          handleCardUrl(trimmed);
+          return;
+        }
+
+        // 如果是 vCard 或直接寫在標籤裡的 JSON 文字
+        status.textContent = '已讀取名片，請確認資料。';
+        importQrContact(trimmed, 'NFC');
+        return;
+      }
+
+      status.textContent = '已感應到 NFC 標籤。' + (records.length ? ' 讀取類型：' + records.join('、') : '');
     };
     activeNfcReader.onreadingerror=()=>{status.textContent='已偵測到 NFC 標籤，但無法讀取其內容。'};
   }catch(e){
