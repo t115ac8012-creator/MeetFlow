@@ -276,9 +276,16 @@ body{background:radial-gradient(circle at 15% 8%,#e8e6fc 0,transparent 38%),radi
 }
 .social-divider span {height:1px;background:#d8d9de;flex:1}
 .social-divider p {margin:0;white-space:nowrap;color:#777982;font-size:11px;line-height:16px}
+/* 方法 A：提高社群登入區塊的層級 */
 .social-login-visuals {
-  position:absolute;left:0;right:0;top:726px;display:flex;
-  justify-content:center;gap:56px;z-index:2;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 726px;
+  display: flex;
+  justify-content: center;
+  gap: 56px;
+  z-index: 5; /* 原本是 2，被 z-index: 4 的表單蓋住了 */
 }
 .social-circle {
   width:56px;height:56px;border-radius:50%;background:#fff;
@@ -566,6 +573,9 @@ function authPage(){return `<section class="login-screen native-login" id="login
       <button class="register-button" type="submit" name="mode" value="signup">註冊</button>
       <button class="signin-button" type="submit" name="mode" value="signin">登入</button>
     </div>
+    <button type="button" data-action="demo-login" style="position:absolute;left:24px;right:24px;top:550px;height:38px;border-radius:22px;border:1.5px dashed #7f76f5;background:rgba(255,255,255,0.85);color:#5b4fd6;font-size:12px;font-weight:700;text-align:center;box-shadow:0 2px 6px rgba(102,92,255,0.12);">
+      ✨ Demo 快速登入
+    </button>
   </form>
   <div class="social-divider"><span></span><p>使用其他方式登入</p><span></span></div>
   <div class="social-login-visuals" aria-label="其他登入方式">
@@ -672,6 +682,41 @@ if(a==='forgot-password'){
   if(!email){if(status)status.textContent='請先輸入 Email，再重設密碼。';return}
   (async()=>{try{const {error}=await supabaseClient.auth.resetPasswordForEmail(email);if(error)throw error;if(status)status.textContent='密碼重設信已寄出，請查看 Email。'}catch(err){if(status)status.textContent='無法寄送重設信：'+err.message}})();
   return
+}
+if (a === 'demo-login') {
+  const DEMO_EMAIL = 'demo@meetflow.app';
+  const DEMO_PASS = 'meetflow2026';
+  const emailInput = document.querySelector('#auth-email');
+  const passInput = document.querySelector('#auth-password');
+  const status = document.querySelector('#auth-status');
+
+  // 1. 自動填入欄位，讓觀眾看到帳號密碼被帶入的視覺效果
+  if (emailInput) emailInput.value = DEMO_EMAIL;
+  if (passInput) passInput.value = DEMO_PASS;
+  if (status) status.textContent = '正在以 Demo 展示帳號登入中…';
+
+  // 2. 直接呼叫 Supabase 登入
+  (async () => {
+    try {
+      if (!supabaseClient) throw new Error('雲端服務尚未載入');
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: DEMO_EMAIL,
+        password: DEMO_PASS
+      });
+      if (error) throw error;
+      authSession = data.session;
+      authUser = data.user;
+      await loadOwnCardCloud();
+      await refreshCloudContacts();
+      notice = '已使用 Demo 帳號登入，歡迎體驗 MeetFlow！';
+      stack = [];
+      view = 'home';
+      render(true);
+    } catch (err) {
+      if (status) status.textContent = 'Demo 登入失敗：' + err.message;
+    }
+  })();
+  return;
 }
 if(a==='oauth-google'){
   const status=document.querySelector('#auth-status');
