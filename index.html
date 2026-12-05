@@ -382,27 +382,61 @@ body{background:radial-gradient(circle at 15% 8%,#e8e6fc 0,transparent 38%),radi
 .phone>.nav button.fab.active{box-shadow:0 10px 24px rgba(106,92,242,.5),0 0 0 4px rgba(150,130,255,.22)}
 .phone:has(.native-login)>.nav,.phone:has(.exact-login)>.nav{display:none}
 
-/* home page, positioned from the 440 x 956 reference */
-.phone:has(.mfHome)>main{padding:0}
-.mfHome{position:relative;width:100%;min-height:700px;height:100%;color:#101418}
-.mfWelcome{position:absolute;left:24px;top:9px;font-size:14px;font-weight:600;letter-spacing:1.1px;line-height:20px}
-.mfGreet{position:absolute;left:54px;top:95px;margin:0;font-size:22px;line-height:30px;font-weight:500;letter-spacing:.6px;color:#0d1116}
-.mfSub{position:absolute;left:54px;top:134px;margin:0;font-size:14px;line-height:20px;font-weight:700;color:#0d1116}
-.mfBubble{position:absolute;left:71.6%;top:120px;font-size:14px;line-height:20px;font-weight:700;white-space:nowrap;background:linear-gradient(90deg,#f08be9,#c98dff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mfMascot{position:absolute;left:66.5%;top:141px;width:104px;height:104px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(98,117,221,.22))}
-.mfActions{position:absolute;left:14.55%;right:14.55%;top:326px}
-.mfBtn{display:flex;align-items:center;justify-content:center;height:82px;border-radius:0;background:#d9d9d9;color:#0d1116;font-size:13px;font-weight:700;letter-spacing:1.6px;text-align:center;transition:background .15s,transform .1s}
-.mfBtn:hover{background:#d0d0d4}
-.mfBtn:active{background:#c6c6cc;transform:scale(.99)}
-.mfWide{width:100%}
-.mfRow{display:flex;justify-content:space-between;margin-top:27px}
-.mfRow .mfBtn{width:43.3%}
-.mfOr{height:80px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;letter-spacing:.8px;color:#0d1116;white-space:pre}
 .search:has(#contactsearch){min-height:0;padding:10px 18px;margin:14px 0 12px;border-radius:18px}
 .smartRow{display:flex;gap:10px;margin:0 0 14px}
 .smartBtn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 8px;border-radius:14px;border:1px solid rgba(201,195,245,.9);background:rgba(255,255,255,.7);color:#5b4fd6;font-size:12px;font-weight:700;text-align:center}
 .smartBtn .ico{width:17px;height:17px}
 @media(max-height:760px){.phone>.nav{flex-basis:100px;height:100px;padding-bottom:26px}.phone>.nav:after{bottom:6px}}
+
+/* ===== V21: no fake iPhone bars, polished home ===== */
+.phone>.status,.phone:has(.native-login)>.status,.phone:has(.exact-login)>.status{display:none!important}
+.phone>.nav:after,.home-indicator{display:none!important}
+.phone>.nav{flex:0 0 auto;height:auto;padding:12px 8px calc(12px + env(safe-area-inset-bottom,0px))}
+.phone>.nav button.fab{margin-top:-30px}
+.phone>main{padding-top:18px}
+.phone:has(.native-login){background:radial-gradient(ellipse at 100% 0%,rgba(92,218,242,.42),transparent 42%),linear-gradient(150deg,#e9fbff 0%,#fbfdff 47%,#f0eaff 100%)}
+.phone:has(.native-login)>main{padding-top:14px}
+.native-login{flex:1 0 820px;height:auto}
+@media(max-height:760px){.phone>.nav{flex-basis:auto;height:auto}}
+
+.phone:has(.hm)>main{padding:0}
+.hm{min-height:100%;padding:26px 32px 30px;display:flex;flex-direction:column;color:#10131c}
+.hmWelcome{font-size:14px;font-weight:600;letter-spacing:1.1px;line-height:20px;margin-left:-8px}
+.hmHero{position:relative;display:flex;justify-content:space-between;align-items:flex-start;margin-top:36px;min-height:150px}
+.hmText{padding-top:14px}
+.hmText h1{margin:0 0 8px;font-size:25px;line-height:1.2;font-weight:600;letter-spacing:.5px}
+.hmText p{margin:0;font-size:14px;font-weight:600;color:#3d3f55}
+.hmMascot{position:relative;flex:0 0 112px;margin-top:-6px;text-align:center}
+.hmMascot img{display:block;width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(98,117,221,.25));animation:hmFloat 3.6s ease-in-out infinite}
+.hmBubble{display:block;margin-bottom:2px;font-size:13px;font-weight:700;white-space:nowrap;background:linear-gradient(90deg,#f08be9,#a98cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes hmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.hmMascot img{animation:none}}
+.hmGrid{margin-top:34px;display:flex;flex-direction:column;gap:16px}
+.hmCard{position:relative;overflow:hidden;display:flex;border:1px solid rgba(255,255,255,.95);border-radius:26px;color:#1f2133;text-align:left;
+  background:rgba(255,255,255,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 12px 30px rgba(105,95,200,.13),0 1px 2px rgba(105,95,200,.08);transition:transform .15s,box-shadow .15s}
+.hmCard:hover{box-shadow:0 16px 34px rgba(105,95,200,.2)}
+.hmCard:active{transform:scale(.985)}
+.hmCard b{font-size:15px;font-weight:800;letter-spacing:1.4px}
+.hmCard small{font-size:11px;color:#7a7894;line-height:1.35}
+.hmChip{flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:16px;color:#6a5cf2;background:linear-gradient(145deg,#efeaff,#dff1ff)}
+.hmChip .ico{width:24px;height:24px}
+.hmTxt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hmNfc{align-items:center;gap:16px;padding:22px 22px;color:#fff;border:0;background:linear-gradient(120deg,#8f7bff 0%,#6a5cf2 55%,#58a8f6 100%);box-shadow:0 16px 32px rgba(106,92,242,.34)}
+.hmNfc b{font-size:22px;letter-spacing:2px;color:#fff}
+.hmNfc small{color:rgba(255,255,255,.85);font-size:12px}
+.hmNfc .hmChip{width:56px;height:56px;border-radius:20px;color:#fff;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.hmNfc .hmChip .ico{width:28px;height:28px}
+.hmRings{position:absolute;right:-38px;top:50%;width:150px;height:150px;margin-top:-75px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,transparent 0 30%,rgba(255,255,255,.16) 30% 31.5%,transparent 31.5% 50%,rgba(255,255,255,.12) 50% 51.5%,transparent 51.5% 70%,rgba(255,255,255,.09) 70% 71.5%,transparent 71.5%)}
+.hmRow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hmTile{flex-direction:column;align-items:flex-start;gap:4px;padding:18px 18px 20px}
+.hmTile .hmChip{margin-bottom:10px}
+.hmOr{display:flex;align-items:center;gap:14px;margin:2px 4px;font-size:12px;font-weight:700;letter-spacing:1px;color:#8a88a6}
+.hmOr span{flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9c4ee)}
+.hmOr span:last-child{background:linear-gradient(270deg,transparent,#c9c4ee)}
+.hmScan{align-items:center;gap:16px;padding:16px 20px;background:rgba(255,255,255,.55);border:1.5px dashed rgba(122,108,240,.5);box-shadow:none}
+.hmScan .hmChev{margin-left:auto;width:20px;height:20px;color:#9a93d8}
 
 </style></head><body><div class="phone"><div class="status"><span>9:41</span><span aria-hidden="true"></span></div><main id="app"></main><nav class="nav" id="nav" aria-label="主導覽"></nav></div><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -448,17 +482,20 @@ function match(p,o){return [...personEvents(p).flatMap(i=>[events[i].label,event
 function filtered(){let list=people.filter(p=>clues.every(o=>match(p,o)));const q=query.trim().toLowerCase();if(!q)return list;const norm=q.replace(/(10|11)\s*月/g,'$1 月');const keywords=[...new Set([...groups.flatMap(g=>g.options),...people.flatMap(p=>p.tags)]),'使用者研究','新創','創業','跨裝置互動','Alex','Jamie','Sarah','Kelly','Chris','設計師','工程師'].filter(k=>k==='AI'?/(^|[^a-z])ai([^a-z]|$)/i.test(norm):norm.includes(k.toLowerCase()));return list.filter(p=>{const hay=[p.name,p.role,p.memory,p.platform,...personEvents(p).flatMap(i=>[events[i].name,events[i].label,events[i].month]),...(p.records||[]).map(r=>r.note),...p.tags].join(' ').toLowerCase();return keywords.length?keywords.every(k=>k==='設計師'?(/designer/i.test(p.role)||hay.includes(k)):k==='工程師'?(/engineer/i.test(p.role)||hay.includes(k)):k==='AI'?/(^|[^a-z])ai([^a-z]|$)/i.test(hay):hay.includes(k.toLowerCase())):hay.includes(q)})}
 function searchGroups(){return groups.map((g,i)=>i===2?{...g,options:[...new Set([...g.options,...people.flatMap(p=>p.tags)])]}:g)}
 function searchBox(id,value='',placeholder='例如：上次聊到穿戴裝置的設計師…',home=false){return `<form class="search" data-form="${home?'home':'query'}"><input id="${id}" aria-label="搜尋聯絡人" value="${esc(value)}" placeholder="${placeholder}"><div class="searchfoot">${home?btn('reverse',ico('image'),'','aria-label="反向搜尋" type="button"')+btn('memory',ico('spark'),'','aria-label="記憶線索" type="button"'):btn('example','試試範例','','type="button"')}<button type="submit" class="go" aria-label="開始搜尋">${ico('arrow')}</button></div></form>`}
-function home(){return `<div class="mfHome">
-<div class="mfWelcome">Welcom to MeetFlow</div>
-<h1 class="mfGreet">天線寶寶說你好</h1>
-<p class="mfSub">meetflow關心您的健康多喝水</p>
-<div class="mfBubble">活潑一點babe</div>
-<img class="mfMascot" src="${MASCOT_SRC}" alt="MeetFlow 兔兔包 AI 助理">
-<div class="mfActions">
-${btn('nfc-scan','NFC','mfBtn mfWide')}
-<div class="mfRow">${btn('qr-scan','QR CODE','mfBtn')}${btn('pin-entry','PIN','mfBtn')}</div>
-<div class="mfOr" aria-hidden="true">------- or -------</div>
-${btn('physical-scan','SCAN','mfBtn mfWide')}
+function home(){return `<div class="hm">
+<div class="hmWelcome">Welcom to MeetFlow</div>
+<section class="hmHero">
+<div class="hmText"><h1>天線寶寶說你好</h1><p>meetflow關心您的健康多喝水</p></div>
+<div class="hmMascot"><span class="hmBubble">活潑一點babe</span><img src="${MASCOT_SRC}" alt="MeetFlow 兔兔包 AI 助理"></div>
+</section>
+<div class="hmGrid">
+${btn('nfc-scan','<span class="hmChip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.3c1.7 2.2 1.7 5.2 0 7.4M12.6 5.6c3 3.7 3 9.1 0 12.8M16.6 3c4.2 5.2 4.2 12.8 0 18"/></svg></span><span class="hmTxt"><b>NFC</b><small>感應名片或 NFC 標籤</small></span><span class="hmRings" aria-hidden="true"></span>','hmCard hmNfc')}
+<div class="hmRow">
+${btn('qr-scan',`<span class="hmChip">${ico('qr')}</span><b>QR CODE</b><small>掃描數位名片</small>`,'hmCard hmTile')}
+${btn('pin-entry','<span class="hmChip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="3.2"/><g fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r=".95"/><circle cx="8.1" cy="12" r=".95"/><circle cx="10.7" cy="12" r=".95"/><circle cx="13.3" cy="12" r=".95"/><circle cx="15.9" cy="12" r=".95"/><circle cx="18.5" cy="12" r=".95"/></g></svg></span><b>PIN</b><small>輸入六位數代碼</small>','hmCard hmTile')}
+</div>
+<div class="hmOr"><span></span>or<span></span></div>
+${btn('physical-scan',`<span class="hmChip">${ico('scan')}</span><span class="hmTxt"><b>SCAN</b><small>拍照辨識實體名片（OCR）</small></span>${ico('chev','hmChev')}`,'hmCard hmScan')}
 </div></div>`}
 function memory(){let results=filtered();return `${back()}<div class="eyebrow">01 / Memory Search</div><h2>你還記得什麼？</h2><p>不需要記得名字，選擇你還有印象的線索。</p>${searchBox('memoryquery',query,'也可以直接描述你的記憶…')}${searchGroups().map((g,i)=>`<div class="clue"><b>${ico(g.icon)}${g.name}</b><div class="chips">${g.options.map((o,j)=>btn('clue',esc(o),'chip '+(clues.includes(o)?'on':''),`data-group="${i}" data-id="${j}" aria-pressed="${clues.includes(o)}"`)).join('')}</div></div>`).join('')}${section('可能是你要找的人',btn('clear','清除線索'))}<span class="badge">${results.length} 位符合條件的聯絡人</span>${results.length?results.map(p=>personRow(p,clues.length?'符合：'+clues.join(' · '):'')).join(''):'<div class="empty">沒有符合的聯絡人，試著減少一些線索。</div>'}`}
 function replay(){return `${back()}<div class="eyebrow">02 / Memory Replay</div><h2>每一次相遇</h2><p>沿著時間回顧你的交流經歷。</p><div class="hero"><small>YOUR NETWORKING JOURNEY</small><strong>Moments of 2026</strong><small>${events.length} 段活動記憶 · ${people.length} 位聯絡人</small></div>${section('November')}<div class="timeline">${eventRow(events[0])}</div>${section('October')}<div class="timeline">${events.slice(1).map(eventRow).join('')}</div><div class="note">活動名稱、交流時間與聯絡人會被整理在同一段記憶中。</div>`}
@@ -488,9 +525,9 @@ function cardForm(){
   const c=scannedCard||{name:'',company:'',address:'',role:'',email:'',phone:'',website:'',platform:'',event:0};
   const isQr=cardEntryMode==='qr';
   const scanTools=isQr
-    ? `<div class="note">QR Code 已成功讀取。請確認以下名片資料，必要時可以手動修改，再儲存聯絡人。</div>`
+    ? `<div class="note">${cardSource} 已成功讀取。請確認以下名片資料，必要時可以手動修改，再儲存聯絡人。</div>`
     : `<div class="uploadbox"><b style="font-size:13px">${ico('scan')} 相機即時掃描名片</b><p style="margin:6px 0">將名片放入取景框，拍攝後即可辨識。</p><div class="cameraStage" id="cameraStage"><video id="cameraVideo" autoplay playsinline muted></video><div class="cameraHint"></div></div><div class="cameraActions"><button type="button" class="primary" id="startCamera">開啟相機</button><button type="button" class="secondary" id="takePhoto" disabled>拍攝名片</button></div><button type="button" class="secondary" id="stopCamera" style="display:none">關閉相機</button><div style="margin:12px 0;border-top:1px solid #dfe4db"></div><b style="font-size:13px">或從相簿選擇照片</b><input id="cardfile" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><img id="cardpreview" class="preview" alt="名片照片預覽"><button type="button" class="primary" id="ocrButton">✧ 開始免費 OCR 辨識</button><div id="ocrStatus" class="statusmsg" role="status" aria-live="polite">選擇照片或拍攝名片後即可開始辨識。</div></div><div class="note">辨識結果請人工確認。OCR 可能受字體、光線、解析度及名片排版影響。</div>`;
-  return `${back()}<div class="eyebrow">${isQr?'QR Code business card':'Physical business card scan'}</div><h2>${isQr?'QR Code 名片資料確認':'實體名片掃描'}</h2><p>${isQr?'已從 QR Code 取得資料，請檢查欄位內容。':'拍攝或上傳名片，使用 Tesseract.js 辨識繁體中文與英文，再確認資料。'}</p><form data-form="capture">${scanTools}<label class="field" for="newname">聯絡人姓名 *</label><input class="textinput" id="newname" required value="${esc(c.name)}" placeholder="例如：王小明 Alex Wang"><label class="field" for="newcompany">公司／產業</label><input class="textinput" id="newcompany" value="${esc(c.company||'')}"><label class="field" for="newaddress">公司地址</label><input class="textinput" id="newaddress" value="${esc(c.address||'')}"><label class="field" for="newrole">職稱／身分</label><input class="textinput" id="newrole" value="${esc(c.role||'')}"><label class="field" for="newemail">Email</label><input class="textinput" id="newemail" type="email" value="${esc(c.email||'')}"><label class="field" for="newphone">電話</label><input class="textinput" id="newphone" type="tel" value="${esc(c.phone||'')}"><label class="field" for="newwebsite">個人網站／公司網站</label><input class="textinput" id="newwebsite" value="${esc(c.website||'')}"><label class="field" for="newplatform">聯絡方式</label><select class="textinput" id="newplatform"><option value="">請選擇</option>${groups[3].options.map(t=>`<option ${t===c.platform?'selected':''}>${t}</option>`).join('')}</select><label class="field" for="newevent">認識的地點／活動</label>${eventSelect('newevent',c.event)}<label class="field" for="newnote">交流備註（選填）</label><textarea class="textinput" id="newnote" placeholder="記下當時聊到的內容">${esc(c.note||'')}</textarea><button type="submit" id="savecard" class="primary">儲存聯絡人</button></form>${isQr?'':'<div class="fine">Tesseract.js OCR 於瀏覽器端執行；首次使用需連網下載程式庫與語言資料。</div>'}`;
+  return `${back()}<div class="eyebrow">${isQr?cardSource+' business card':'Physical business card scan'}</div><h2>${isQr?cardSource+' 名片資料確認':'實體名片掃描'}</h2><p>${isQr?'已從 '+cardSource+' 取得資料，請檢查欄位內容。':'拍攝或上傳名片，使用 Tesseract.js 辨識繁體中文與英文，再確認資料。'}</p><form data-form="capture">${scanTools}<label class="field" for="newname">聯絡人姓名 *</label><input class="textinput" id="newname" required value="${esc(c.name)}" placeholder="例如：王小明 Alex Wang"><label class="field" for="newcompany">公司／產業</label><input class="textinput" id="newcompany" value="${esc(c.company||'')}"><label class="field" for="newaddress">公司地址</label><input class="textinput" id="newaddress" value="${esc(c.address||'')}"><label class="field" for="newrole">職稱／身分</label><input class="textinput" id="newrole" value="${esc(c.role||'')}"><label class="field" for="newemail">Email</label><input class="textinput" id="newemail" type="email" value="${esc(c.email||'')}"><label class="field" for="newphone">電話</label><input class="textinput" id="newphone" type="tel" value="${esc(c.phone||'')}"><label class="field" for="newwebsite">個人網站／公司網站</label><input class="textinput" id="newwebsite" value="${esc(c.website||'')}"><label class="field" for="newplatform">聯絡方式</label><select class="textinput" id="newplatform"><option value="">請選擇</option>${groups[3].options.map(t=>`<option ${t===c.platform?'selected':''}>${t}</option>`).join('')}</select><label class="field" for="newevent">認識的地點／活動</label>${eventSelect('newevent',c.event)}<label class="field" for="newnote">交流備註（選填）</label><textarea class="textinput" id="newnote" placeholder="記下當時聊到的內容">${esc(c.note||'')}</textarea><button type="submit" id="savecard" class="primary">儲存聯絡人</button></form>${isQr?'':'<div class="fine">Tesseract.js OCR 於瀏覽器端執行；首次使用需連網下載程式庫與語言資料。</div>'}`;
 }
 function contactNote(){const p=people.find(x=>x.id===personId);return `${back()}<div class="eyebrow">After exchanging cards</div><h2>新增聊天紀錄</h2><div class="person"><div class="avatar" style="background:${p.color}">${esc(p.initial)}</div><div class="info"><strong>${esc(p.name)}</strong><small>已收藏的數位名片</small></div></div><form data-form="contact-note" class="detail">${noteFields(p.event)}<button type="submit" class="primary">儲存至此名片</button></form><div class="private">紀錄僅保存在自己的聯絡人資料中，不會傳送給對方。</div>`}
 function attachExisting(){const p=people.find(x=>x.id===personId);return `${back()}<div class="eyebrow">Merge conversation</div><h2>加入暫存交流紀錄</h2><p>選擇要加入 ${esc(p.name)} 名片的個別紀錄。</p><div class="detail">${personRow(p)}</div><form data-form="attach-existing">${recordPicker()}<button class="primary" type="submit">確認加入紀錄</button></form>`}
@@ -568,7 +605,33 @@ async function initSupabaseSession(){
 }
 
 const views={home,memory,replay,event:eventDetail,reverse,person:contact,contacts,capture,scan:scanCard,card:cardForm,contactNote,'my-card':myCardPage,assistant,personal,howAdd,'pin-entry':pinEntry,'qr-scan':qrScan,'nfc-scan':nfcScan,auth:authPage};
-function render(scroll=false){if(view!=='qr-scan'&&qrStream)stopQrReader(true);if(view!=='contacts')resetContactSelection();persist();app.innerHTML=views[view]();nav.innerHTML=navHTML();if(scroll)window.scrollTo(0,0)}
+function render(scroll=false){if(view!=='qr-scan'&&qrStream)stopQrReader(true);if(view!=='contacts')resetContactSelection();persist();app.innerHTML=views[view]();nav.innerHTML=navHTML();consumePendingCard();if(scroll)window.scrollTo(0,0)}
+
+
+// ===== 名片連結（NFC 感應網址）：?c=名片代號  或  ?card=Base64 JSON =====
+let cardSource='QR Code',pendingCard=null;
+const PENDING_KEY='mf.pendingCard';
+(()=>{try{
+  const q=new URLSearchParams(location.search),c=q.get('c'),card=q.get('card');
+  if(c||card){pendingCard={c,card};try{sessionStorage.setItem(PENDING_KEY,JSON.stringify(pendingCard))}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}
+  else{const saved=sessionStorage.getItem(PENDING_KEY);if(saved)pendingCard=JSON.parse(saved)}
+}catch(e){}})();
+async function resolveCardParams(p){
+  if(p.card){try{let b=p.card.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const bin=atob(b);return new TextDecoder().decode(Uint8Array.from(bin,ch=>ch.charCodeAt(0)))}catch(e){return ''}}
+  if(p.c&&/^[\w-]{1,60}$/.test(p.c)){try{const r=await fetch('cards/'+p.c+'.json',{cache:'no-store'});if(r.ok)return await r.text()}catch(e){}}
+  return '';
+}
+function handleCardUrl(str){
+  const c=(String(str).match(/[?&]c=([\w-]+)/)||[])[1]||null,card=(String(str).match(/[?&]card=([\w-]+)/)||[])[1]||null;
+  if(!c&&!card)return false;
+  resolveCardParams({c,card}).then(raw=>{if(raw)importQrContact(raw,'NFC');else{notice='找不到這張名片資料，請確認連結是否正確。';render()}});
+  return true;
+}
+function consumePendingCard(){
+  if(!pendingCard||view!=='home')return;
+  const p=pendingCard;pendingCard=null;try{sessionStorage.removeItem(PENDING_KEY)}catch(e){}
+  resolveCardParams(p).then(raw=>{if(raw)importQrContact(raw,'NFC');else{notice='找不到這張名片資料，請確認連結是否正確。';render()}});
+}
 
 // ===== Bottom navigation (reference layout: 聯絡人 / 專案 / 新增 / AI助手 / 我的) =====
 const NAV_ICONS={
@@ -867,9 +930,9 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',async e=>{if(e.target.id==='qrfile'){const file=e.target.files?.[0];if(!file)return;const status=document.querySelector('#qrstatus');try{if(status)status.textContent='正在辨識 QR Code 圖片…';const bitmap=await createImageBitmap(file);const raw=await decodeQrSource(bitmap);if(status)status.textContent='圖片辨識成功，正在解析名片…';const field=document.querySelector('#qrtext');if(field)field.value=raw;importQrContact(raw)}catch(err){if(status)status.textContent=err.message||'圖片辨識失敗。'}finally{e.target.value=''}}});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.dataset.form)return;e.preventDefault();if(f.dataset.form==='auth'){const email=document.querySelector('#auth-email').value.trim(),password=document.querySelector('#auth-password').value,displayName=(document.querySelector('#auth-name')?.value.trim()||email.split('@')[0]);const mode=e.submitter?.value||'signin';const status=document.querySelector('#auth-status');try{if(mode==='signup'){const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:displayName}}});if(error)throw error;if(data.session){authSession=data.session;authUser=data.user;notice='帳號建立成功。';await loadOwnCardCloud();await refreshCloudContacts()}else if(status)status.textContent='註冊已送出，請先到 Email 收取確認信，再回來登入。';}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;authSession=data.session;authUser=data.user;await loadOwnCardCloud();await refreshCloudContacts();notice='登入成功，聯絡人已同步。';}if(authUser){stack=[];view='home';render(true)}else if(status&&!status.textContent.startsWith('註冊'))status.textContent='操作完成。';}catch(err){if(status)status.textContent='操作失敗：'+err.message;}return}else if(f.dataset.form==='assistant'){assistantQuestion=document.querySelector('#assistantinput').value.trim();render();return}else if(f.dataset.form==='pin'){const pin=document.querySelector('#pinvalue').value.trim();try{if(!/^\d{6}$/.test(pin))throw new Error('請輸入 6 位數 PIN 碼。');await redeemSharePin(pin);notice='PIN 兌換成功，聯絡人已加入雲端名單。';open('contacts')}catch(err){alert('PIN 兌換失敗：'+err.message)}return}else if(f.dataset.form==='home'){query=document.querySelector('#homequery').value;clues=[];open('memory')}else if(f.dataset.form==='query'){syncQuery();render()}else if(f.dataset.form==='draft-note'||f.dataset.form==='contact-note'){const r=readRecord();const d=f.dataset.form==='draft-note'?drafts.find(x=>x.id===draftId):null;const toHome=d&&e.submitter?.value==='home';if(d){d.name=document.querySelector('#draftname').value.trim()||'人物 '+(d.id+1);}if(toHome&&!r.tags.length&&!r.note&&d.records.length){stack=[];view='home';render(true);return;}if(!r.tags.length&&!r.note){document.querySelector('#recordtags').setCustomValidity('請至少輸入一個標籤或一段紀錄');document.querySelector('#recordtags').reportValidity();document.querySelector('#recordtags').setCustomValidity('');return}if(f.dataset.form==='draft-note'){d.event=r.event;d.records.push(r);if(toHome){stack=[];view='home';render(true)}else render()}else{addRecords(people.find(x=>x.id===personId),[r]);goBack()}}else if(f.dataset.form==='attach-existing'){let n=consumeSelected(people.find(x=>x.id===personId));if(!n){document.querySelector('#selectionsummary').textContent='請至少勾選一段紀錄，或返回名片。';return}notice=`已加入 ${n} 段交流紀錄，未選紀錄仍留在暫存區。`;goBack()}else if(f.dataset.form==='capture'){const name=document.querySelector('#newname').value.trim();if(!name)return;const memory=document.querySelector('#newnote').value.trim();const p={id:Math.max(-1,...people.map(p=>p.id))+1,name,initial:/^[\u4e00-\u9fff]+$/.test(name)?name.slice(0,2):name.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase(),role:document.querySelector('#newrole').value.trim()||'新聯絡人',company:document.querySelector('#newcompany').value.trim(),address:document.querySelector('#newaddress').value.trim(),email:document.querySelector('#newemail').value.trim(),phone:document.querySelector('#newphone').value.trim(),website:document.querySelector('#newwebsite').value.trim(),event:Number(document.querySelector('#newevent').value),tags:groups[2].options.filter(t=>memory.toLowerCase().includes(t.toLowerCase())),platform:document.querySelector('#newplatform').value,color:'#d6e6d6',memory:memory||'尚未留下基本交流備註。',records:[]};p.favorite=false;notice='名片已成功收藏。';people.push(p);if(authUser){try{await saveCloudContact(p)}catch(err){alert('名片已先存在本機，但雲端同步失敗：'+err.message)}}personId=p.id;channel='';stack=[{view:'contacts',eventId,personId,channel,draftId:-1}];view='person';render(true)}});let qrStream=null,qrFrame=0;
 function stopQrReader(silent=false){if(qrFrame)cancelAnimationFrame(qrFrame);qrFrame=0;qrBusy=false;if(qrStream){qrStream.getTracks().forEach(t=>t.stop());qrStream=null}const v=document.querySelector('#qrVideo');if(v){v.pause();v.srcObject=null}const box=document.querySelector('.qrCameraBox');if(box)box.classList.remove('active');const st=document.querySelector('#qrstatus');if(st&&!silent)st.textContent='相機已停止。'}
-function importQrContact(raw){let c={name:'',company:'',address:'',role:'',email:'',phone:'',website:'',platform:'',event:0,note:''};const val=(o,...keys)=>{for(const k of keys)if(o&&o[k]!=null&&String(o[k]).trim())return String(o[k]).trim();return ''};try{if(/^BEGIN:VCARD/i.test(raw)){const lines=raw.replace(/\r/g,'').split('\n');for(const line of lines){const i=line.indexOf(':');if(i<0)continue;const key=line.slice(0,i).split(';')[0].toUpperCase(),v=line.slice(i+1).trim();if(key==='FN'||key==='N')c.name=c.name||v.replace(/;/g,' ').trim();if(key==='ORG')c.company=v.replace(/;/g,' ').trim();if(key==='TITLE')c.role=v;if(key==='EMAIL')c.email=v;if(key==='TEL')c.phone=v;if(key==='URL')c.website=v;if(key==='ADR')c.address=v.replace(/;/g,' ').replace(/\s+/g,' ').trim()}}else{const json=JSON.parse(raw);const o=json.contact||json.card||json;c.name=val(o,'name','fullName','FN');c.company=val(o,'company','organization','ORG');c.role=val(o,'role','title','jobTitle','TITLE');c.email=val(o,'email','EMAIL');c.phone=val(o,'phone','tel','TEL');c.website=val(o,'website','url','URL');c.address=val(o,'address','ADR')}}catch(e){if(!c.name){const lines=raw.split(/[\n,;|]/).map(x=>x.trim()).filter(Boolean);for(const line of lines){const m=line.match(/(?:姓名|Name)\s*[:：]\s*(.+)/i);if(m)c.name=m[1];const a=line.match(/(?:公司|Company|ORG)\s*[:：]\s*(.+)/i);if(a)c.company=a[1];const em=line.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);if(em)c.email=em[0];const ph=line.match(/(?:\+?\d[\d\s()-]{7,}\d)/);if(ph)c.phone=ph[0];const u=line.match(/https?:\/\/\S+|www\.\S+/i);if(u)c.website=u[0]}}}
+function importQrContact(raw,src){cardSource=src||'QR Code';let c={name:'',company:'',address:'',role:'',email:'',phone:'',website:'',platform:'',event:0,note:''};const val=(o,...keys)=>{for(const k of keys)if(o&&o[k]!=null&&String(o[k]).trim())return String(o[k]).trim();return ''};try{if(/^BEGIN:VCARD/i.test(raw)){const lines=raw.replace(/\r/g,'').split('\n');for(const line of lines){const i=line.indexOf(':');if(i<0)continue;const key=line.slice(0,i).split(';')[0].toUpperCase(),v=line.slice(i+1).trim();if(key==='FN'||key==='N')c.name=c.name||v.replace(/;/g,' ').trim();if(key==='ORG')c.company=v.replace(/;/g,' ').trim();if(key==='TITLE')c.role=v;if(key==='EMAIL')c.email=v;if(key==='TEL')c.phone=v;if(key==='URL')c.website=v;if(key==='NOTE')c.note=v;if(key==='ADR')c.address=v.replace(/;/g,' ').replace(/\s+/g,' ').trim()}}else{const json=JSON.parse(raw);const o=json.contact||json.card||json;c.name=val(o,'name','fullName','FN');c.company=val(o,'company','organization','ORG');c.role=val(o,'role','title','jobTitle','TITLE');c.email=val(o,'email','EMAIL');c.phone=val(o,'phone','tel','TEL');c.website=val(o,'website','url','URL');c.address=val(o,'address','ADR');c.note=val(o,'note','bio','notes')}}catch(e){if(!c.name){const lines=raw.split(/[\n,;|]/).map(x=>x.trim()).filter(Boolean);for(const line of lines){const m=line.match(/(?:姓名|Name)\s*[:：]\s*(.+)/i);if(m)c.name=m[1];const a=line.match(/(?:公司|Company|ORG)\s*[:：]\s*(.+)/i);if(a)c.company=a[1];const em=line.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);if(em)c.email=em[0];const ph=line.match(/(?:\+?\d[\d\s()-]{7,}\d)/);if(ph)c.phone=ph[0];const u=line.match(/https?:\/\/\S+|www\.\S+/i);if(u)c.website=u[0]}}}
 if(!c.name&&!c.company&&!c.email&&!c.phone&&!c.website){assistantQuestion='請協助辨識這段 QR Code 內容：'+raw;notice='已讀取 QR Code 內容，但格式不是可直接匯入的名片。';open('assistant');return}
-scannedCard=c;selectedCardFile=null;cardEntryMode='qr';notice='QR Code 已讀取，請確認名片資料後儲存。';open('card');}
+scannedCard=c;selectedCardFile=null;cardEntryMode='qr';notice=cardSource+' 已讀取，請確認名片資料後儲存。';open('card');}
 async function decodeQrSource(source){if('BarcodeDetector' in window){const detector=new BarcodeDetector({formats:['qr_code']});const codes=await detector.detect(source);if(codes.length)return codes[0].rawValue}if(window.jsQR){const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});canvas.width=source.width||source.videoWidth;canvas.height=source.height||source.videoHeight;ctx.drawImage(source,0,0,canvas.width,canvas.height);const data=ctx.getImageData(0,0,canvas.width,canvas.height);const code=jsQR(data.data,data.width,data.height,{inversionAttempts:'attemptBoth'});if(code)return code.data}throw new Error('沒有辨識到 QR Code。請確認圖片清晰、完整，或改貼上 QR Code 內容。')}
 async function startQrReader(){const status=document.querySelector('#qrstatus'),video=document.querySelector('#qrVideo');if(!status||!video)return;stopQrReader(true);qrBusy=false;if(!navigator.mediaDevices?.getUserMedia){status.textContent='目前環境無法使用相機。請以 HTTPS 或 localhost 開啟，或改用圖片上傳。';return}if(!('BarcodeDetector' in window)&&!window.jsQR){status.textContent='QR 掃描程式尚未載入，請確認網路連線後重新整理，或貼上 QR Code 內容。';return}try{qrStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});video.srcObject=qrStream;await video.play();document.querySelector('.qrCameraBox')?.classList.add('active');status.textContent='相機已啟動，請將 QR Code 放入框線內。';const scan=async()=>{if(!document.querySelector('#qrVideo')||!qrStream)return;try{if(video.readyState>=2&&!qrBusy){const raw=await decodeQrSource(video);if(raw&&!qrBusy){qrBusy=true;stopQrReader(true);const t=document.querySelector('#qrtext');if(t)t.value=raw;status.textContent='掃描成功，正在解析名片…';importQrContact(raw);return}}}catch(e){}qrFrame=requestAnimationFrame(scan)};scan()}catch(e){status.textContent='無法啟動相機：'+e.message+'。請確認相機權限，或改用圖片上傳。'}}
 let activeNfcReader=null;
@@ -893,10 +956,10 @@ async function startNfcReader(){
     status.textContent='NFC 已啟動，請將手機靠近 NFC 標籤或名片。';
     activeNfcReader.onreading=event=>{
       const records=[...event.message.records].map(record=>{
-        try{return record.recordType==='text'?new TextDecoder(record.encoding||'utf-8').decode(record.data):record.recordType}
+        try{if(record.recordType==='text')return new TextDecoder(record.encoding||'utf-8').decode(record.data);if(record.recordType==='url'||record.recordType==='absolute-url')return new TextDecoder().decode(record.data);if(record.recordType==='mime'&&/vcard/i.test(record.mediaType||''))return new TextDecoder().decode(record.data);return record.recordType}
         catch(e){return record.recordType||'NFC 資料'}
       }).filter(Boolean);
-      status.textContent='已感應到 NFC 標籤。'+(records.length?' 讀取類型：'+records.join('、'):'');
+      const hit=records.find(r=>/^BEGIN:VCARD/i.test(r)||/[?&](c|card)=/.test(r));if(hit){status.textContent='已讀取名片，請確認資料。';if(/^BEGIN:VCARD/i.test(hit))importQrContact(hit,'NFC');else handleCardUrl(hit);return}status.textContent='已感應到 NFC 標籤。'+(records.length?' 讀取類型：'+records.join('、'):'');
     };
     activeNfcReader.onreadingerror=()=>{status.textContent='已偵測到 NFC 標籤，但無法讀取其內容。'};
   }catch(e){
