@@ -596,10 +596,12 @@ async function initSupabaseSession(){
     supabaseClient.auth.onAuthStateChange(async(_event,session)=>{
       authSession=session;authUser=session?.user||null;ownCardCloudId=null;
       if(authUser){
-        view='home';
+        const leftLogin=view==='auth';
+        if(leftLogin)view='home';
         try{await loadOwnCardCloud();await refreshCloudContacts()}catch(err){console.error(err)}
-      }else{stack=[];view='auth'}
-      render(true);
+        // 只在登入畫面／首頁／聯絡人頁重繪；其他頁（例如名片資料確認）保持不動，避免編輯中的內容被洗掉
+        if(leftLogin||view==='home')render(true);else if(view==='contacts')render();
+      }else{stack=[];view='auth';render(true)}
     });
   }catch(err){console.error('Supabase session init failed:',err);view='auth';render(true)}
 }
