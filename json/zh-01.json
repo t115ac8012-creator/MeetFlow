@@ -1,11 +1,7 @@
 {
   "id": "zh-01",
   "version": "3.0",
-  "name": {
-    "last": "陳",
-    "first": "冠宇",
-    "full": "陳冠宇"
-  },
+  "name": "陳冠宇",
   "organization": "星辰雲端科技股份有限公司",
   "title": "資深產品經理",
   "phone": {
