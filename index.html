@@ -6180,7 +6180,7 @@ ${btn('physical-scan', `<span class="hmChip">${ico('scan')}</span><span class="h
     }
 
     const views = {home, memory, replay, event: eventDetail, reverse, person: contact, contacts, capture, scan: scanCard, card: cardForm, contactNote, 'my-card': myCardPage, assistant, personal, howAdd, 'pin-entry': pinEntry, 'qr-scan': qrScan, 'nfc-scan': nfcScan, auth: authPage};
-    function render(scroll = false) {if (view !== 'qr-scan' && qrStream) stopQrReader(true); if (view !== 'contacts') resetContactSelection(); persist(); app.innerHTML = views[view](); nav.innerHTML = navHTML(); consumePendingCard(); if (scroll) window.scrollTo(0, 0)}
+    function render(scroll = false) {if (view !== 'qr-scan' && qrStream) stopQrReader(true); if (view !== 'contacts') resetContactSelection(); persist(); app.innerHTML = views[view](); nav.innerHTML = navHTML(); consumePendingCard(); consumeRemoteJson(); if (scroll) window.scrollTo(0, 0)}
     function mfAvatarMarkup(person, own = false, small = false) {
       const name = own ? (myCard.name || '我') : ((person && person.name) || '聯絡人');
       const image = own ? ownAvatar : (person && person.avatarData) || '';
@@ -6253,6 +6253,34 @@ ${btn('physical-scan', `<span class="hmChip">${ico('scan')}</span><span class="h
       if (!c && !card) return false;
       resolveCardParams({c, card}).then(raw => {if (raw) importQrContact(raw, 'NFC'); else {notice = '找不到這張名片資料，請確認連結是否正確。'; render()} });
       return true;
+    }
+    // 遠端 JSON 名片：預設連結，亦可透過 ?json=網址 指定其他名片。
+    const DEFAULT_CARD_JSON = 'https://t115ac8012-creator.github.io/MeetFlow/json/zh-02.json';
+    let remoteJsonUrl = '', remoteJsonStarted = false;
+    try {
+      const params = new URLSearchParams(location.search);
+      if (pendingCard) remoteJsonStarted = true;
+      const requested = params.get('json') || DEFAULT_CARD_JSON;
+      const url = new URL(requested);
+      // 僅允許 HTTPS；遠端伺服器需允許 CORS。
+      if (url.protocol === 'https:') remoteJsonUrl = url.href;
+    } catch (_) {}
+    async function consumeRemoteJson() {
+      if (!remoteJsonUrl || remoteJsonStarted || view !== 'home' || pendingCard) return;
+      remoteJsonStarted = true;
+      try {
+        const response = await fetch(remoteJsonUrl, {cache: 'no-store', credentials: 'omit'});
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const raw = await response.text();
+        const data = JSON.parse(raw);
+        const card = data && (data.contact || data.card || data);
+        if (!card || typeof card !== 'object' || !card.name) throw new Error('JSON 缺少姓名');
+        if (view !== 'home') { remoteJsonStarted = false; return; }
+        importQrContact(raw, 'JSON');
+      } catch (err) {
+        notice = '遠端名片讀取失敗，請確認網路與 JSON 連結：' + err.message;
+        if (view === 'home') render();
+      }
     }
     function consumePendingCard() {
       if (!pendingCard || view !== 'home') return;
