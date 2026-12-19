@@ -1,0 +1,31 @@
+{
+  "id": "zh-02",
+  "version": "3.0",
+  "name": {
+    "last": "林",
+    "first": "雅婷",
+    "full": "林雅婷"
+  },
+  "organization": "墨光視覺設計事務所",
+  "title": "品牌設計總監",
+  "phone": {
+    "type": [
+      "CELL",
+      "VOICE"
+    ],
+    "number": "+886-928-654-321"
+  },
+  "email": {
+    "type": [
+      "WORK",
+      "INTERNET"
+    ],
+    "address": "yating@inklight.design"
+  },
+  "url": "https://inklight.design",
+  "address": {
+    "type": "WORK",
+    "street": "新北市板橋區文化路一段 266 號 9 樓"
+  },
+  "note": "品牌識別 / 包裝視覺 / 展覽空間規劃"
+}
