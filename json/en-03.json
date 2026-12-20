@@ -1,31 +1,10 @@
 {
-  "id": "en-03",
-  "version": "3.0",
-  "name": {
-    "last": "Park",
-    "first": "Daniel",
-    "full": "Daniel Park"
-  },
+  "name": "Daniel Park",
   "organization": "Pacific Trade & Logistics",
   "title": "Director of Operations",
-  "phone": {
-    "type": [
-      "CELL",
-      "VOICE"
-    ],
-    "number": "+65-6555-0183"
-  },
-  "email": {
-    "type": [
-      "WORK",
-      "INTERNET"
-    ],
-    "address": "daniel.park@pactrade.sg"
-  },
+  "phone":"+65-6555-0183",
+  "email":"daniel.park@pactrade.sg",
   "url": "https://pactrade.sg",
-  "address": {
-    "type": "WORK",
-    "street": "10 Marina Blvd, Singapore 018983"
-  },
+  "address": {"10 Marina Blvd, Singapore 018983",
   "note": "APAC Supply Chain & Cross-Border Fulfillment"
 }
