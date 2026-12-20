@@ -6738,7 +6738,18 @@ ${btn('physical-scan', `<span class="hmChip">${ico('scan')}</span><span class="h
     function decodeNdefUrlRecord(record) {
       const bytes = getNdefRecordBytes(record);
       if (!bytes.length) return '';
-      return (NFC_URI_PREFIXES[bytes[0]] || '') + new TextDecoder('utf-8').decode(bytes.subarray(1));
+      const decoder = new TextDecoder('utf-8');
+      // Web NFC 在部分 Android Chrome 版本中，url record.data 已是完整 UTF-8 網址；
+      // 先檢查完整內容，避免把網址第一個字元 'h' 誤當成 NDEF URI Prefix Code。
+      const direct = decoder.decode(bytes).replace(/^\uFEFF/, '').trim();
+      if (/^https?:\/\//i.test(direct)) return direct;
+      // 若資料仍是 NFC Forum URI payload，第一個位元組才是 URI Prefix Code。
+      const prefix = NFC_URI_PREFIXES[bytes[0]];
+      if (typeof prefix === 'string') {
+        const expanded = prefix + decoder.decode(bytes.subarray(1));
+        if (/^https?:\/\//i.test(expanded)) return expanded;
+      }
+      return direct;
     }
 
     // Text 型態的 NDEF payload 包含狀態位元組與語言代碼。
